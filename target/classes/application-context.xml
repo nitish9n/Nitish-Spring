@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    
+    
+    <!-- for injection through setters -->
+    <bean name="emp1" class="com.learning.model.Employee">   <!-- memory allocation/ object creation-->
+   	<property name="id" value="101"/>   <!-- property will call setters function for injection-->
+   	<property name="name" value="Nitish"/> 
+   	<property name="gender" value="Male"/> 
+   	<property name="salary" value="100001"/> 
+   
+    </bean>
+    
+        <!-- for injection through constructor -->
+    <bean name="emp2" class="com.learning.model.Employee">   <!-- memory allocation/ object creation-->
+   	<constructor-arg name="id" value="102"/>   <!-- property will call setters function for injection-->
+   	<constructor-arg  name="name" value="Muskan"/> 
+   	<constructor-arg  name="gender" value="Female"/> 
+   	<constructor-arg  name="salary" value="100001"/> 
+   
+    </bean>
+    
+
+</beans>
