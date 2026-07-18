@@ -9,6 +9,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		
+		// this line create beans if beans has been defined in xml file.
 		ApplicationContext ioc = new ClassPathXmlApplicationContext("application-context.xml");
 		
 		System.out.println("--------------------------------");
