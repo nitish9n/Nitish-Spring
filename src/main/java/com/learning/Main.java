@@ -9,16 +9,21 @@ public class Main {
 
 	public static void main(String[] args) {
 		
-		// this line create beans if beans has been defined in xml file.
+		
 		ApplicationContext ioc = new ClassPathXmlApplicationContext("application-context.xml");
 		
 		System.out.println("--------------------------------");
 		
 		Employee e = ioc.getBean("emp1", Employee.class);
+		System.out.println("injection through setters");
+
 		System.out.println(e);
 		
-		Employee e1 = ioc.getBean("emp2", Employee.class);
-		System.out.println(e1);
+		System.out.println("------------------------------");
+		
+		Employee e2 = ioc.getBean("emp2", Employee.class);
+		System.out.println("injection through constructor");
+		System.out.println(e2);
 		
 		
 	}

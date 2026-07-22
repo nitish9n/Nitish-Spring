@@ -7,23 +7,38 @@
     <!-- bean definitions here -->
     
     
-    <!-- for injection through setters -->
+    <!-- setter based injection -->
     <bean name="emp1" class="com.learning.model.Employee">   <!-- memory allocation/ object creation-->
    	<property name="id" value="101"/>   <!-- property will call setters function for injection-->
    	<property name="name" value="Nitish"/> 
    	<property name="gender" value="Male"/> 
    	<property name="salary" value="100001"/> 
-   
+   	<property name="address" ref="add1"/>
     </bean>
     
-        <!-- for injection through constructor -->
-    <bean name="emp2" class="com.learning.model.Employee">   <!-- memory allocation/ object creation-->
-   	<constructor-arg name="id" value="102"/>   <!-- property will call setters function for injection-->
+    <bean name= "add1" class="com.learning.model.Address">
+    <property name="city" value = "noida"/>
+    <property name="state" value = "UP"/>
+    </bean>
+    
+    
+    
+     <!-- constructor based injection -->
+    
+    <bean name= "add2" class="com.learning.model.Address">
+    <constructor-arg name="city" value = "gz"/>
+    <constructor-arg name="state" value = "UP"/>   
+    </bean>  
+     
+           
+    <bean name="emp2" class="com.learning.model.Employee">   
+   	<constructor-arg name="id" value="102"/>   
    	<constructor-arg  name="name" value="Muskan"/> 
    	<constructor-arg  name="gender" value="Female"/> 
    	<constructor-arg  name="salary" value="100001"/> 
-   
+   	<constructor-arg  name="address" ref= "add2"/> 
     </bean>
+    
     
 
 </beans>
