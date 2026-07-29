@@ -8,12 +8,13 @@
     
     
     <!-- setter based injection -->
-    <bean name="emp1" class="com.learning.model.Employee"  >   
+<!--     by default, bean is singleton and it will create same bean(only 1 bean). -->
+<!--     scope="prototype" - it will create different bean all time -->
+    <bean name="emp1" class="com.learning.model.Employee" autowire="byType" scope="prototype" >   
    	<property name="id" value="101"/>   
    	<property name="name" value="Nitish"/> 
    	<property name="gender" value="Male"/> 
    	<property name="salary" value="100001"/> 
-<!-- 	<property  name="address" ref= "add1"/>     -->
 	 </bean>
     
     <bean name= "add1" class="com.learning.model.Address" >
@@ -23,22 +24,7 @@
     
     
     
-     <!-- constructor based injection -->
     
-    <bean name= "add2" class="com.learning.model.Address" primary="true">
-    <constructor-arg name="city" value = "gz"/>
-    <constructor-arg name="state" value = "UP"/>   
-    </bean>  
-     
-           
-    <bean name="emp2" class="com.learning.model.Employee" autowire="constructor">   
-   	<constructor-arg name="id" value="102"/>   
-   	<constructor-arg  name="name" value="Muskan"/> 
-   	<constructor-arg  name="gender" value="Female"/> 
-   	<constructor-arg  name="salary" value="100001"/> 
-<!--    	<constructor-arg  name="address" ref= "add2"/> -->
-   	 
-    </bean>
     
     
 
