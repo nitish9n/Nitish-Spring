@@ -36,10 +36,10 @@ public class Address {
 		System.out.println("setState");
 	}
 
-	@Override
-	public String toString() {
-		return "Address [city=" + city + ", state=" + state + "]";
-	}
+//	@Override
+//	public String toString() {
+//		return "Address [city=" + city + ", state=" + state + "]";
+//	}
 	
 	
 	

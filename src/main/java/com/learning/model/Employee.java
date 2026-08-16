@@ -5,7 +5,7 @@ import lombok.Data;
 
 //@Data
 //@AllArgsConstructor
-public class Employee {
+public abstract class Employee {
 	
 	private int id;
 	private String name, gender;
@@ -13,6 +13,7 @@ public class Employee {
 	
 	private Address address;
 	
+	public abstract Address applyAddress();
 	
 	public Employee() {
 		System.out.println("Employee-no arg constructor ");
