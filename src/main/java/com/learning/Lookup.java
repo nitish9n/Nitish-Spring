@@ -14,7 +14,7 @@ public class Lookup {
 		Employee e1= ioc1.getBean("emp2", Employee.class);
 		System.out.println(e1);
 		
-		e1.setAddress(e1.applyAddress());
+		e1.setAddress(e1.applyAddress());  // whenever we call applyAddress, new bean of address(different hashcode) will be generated
 		System.out.println(e1);
 		
 		Address a1 = e1.applyAddress();
