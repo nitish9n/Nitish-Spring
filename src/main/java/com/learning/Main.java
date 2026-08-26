@@ -1,24 +1,27 @@
 package com.learning;
 
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import com.learning.model.Employee;
+import com.learning.model.Address;
 
 public class Main {
 
 	public static void main(String[] args) {
 		
-		// this line create beans if beans has been defined in xml file.
-		ApplicationContext ioc = new ClassPathXmlApplicationContext("application-context.xml");
+		ApplicationContext ioc = new AnnotationConfigApplicationContext("com.learning");   // base package name
 		
 		System.out.println("--------------------------------");
 		
-		Employee e = ioc.getBean("emp1", Employee.class);
+		Employee e = ioc.getBean("employee", Employee.class);
 		System.out.println(e);
 		
-		Employee e1 = ioc.getBean("emp2", Employee.class);
+		Address e1 = ioc.getBean("address", Address.class);
 		System.out.println(e1);
+		
+		
 		
 		
 	}
