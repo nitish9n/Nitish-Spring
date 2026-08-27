@@ -1,6 +1,7 @@
 package com.learning.model;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import lombok.AllArgsConstructor;
@@ -15,8 +16,9 @@ public class Employee {
 	private String name= "Nitish", gender= "Male";
 	private int salary= 25000;
 	
-	
-	private Address address;
+	@Autowired
+	@Qualifier(value = "add1")  // resolve ambiguity
+	private AddInterface address;
 	
 	public Employee() {
 		System.out.println("injection ");
@@ -27,12 +29,12 @@ public class Employee {
 		System.out.println("injection through setters");
 	}
 //	@Autowired   // auto wiring(type-setter)for dependency injection
-	public void setAddress(Address address) {
+	public void setAddress(AddInterface address) {
 		this.address = address;
 		System.out.println("address injection through setters");
 	}
-	@Autowired  // auto wiring(type-constructor)
-	public Employee( Address address) {
+//	@Autowired  // auto wiring(type-constructor)
+	public Employee( AddInterface address) {
 		this.address = address;
 		System.out.println("injection through parametrized constructor");
 	}

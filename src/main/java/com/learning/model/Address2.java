@@ -1,5 +1,6 @@
 package com.learning.model;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 import lombok.AllArgsConstructor;
@@ -10,8 +11,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Component
-public class Address {
+//@Primary   // priorities in case of more dependencies
+public class Address2  implements AddInterface{
 
 	private String city= "Buxar", state = "Bihar";
+
+	
 	
 }
+
+
