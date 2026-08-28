@@ -12,32 +12,28 @@ import lombok.NoArgsConstructor;
 @Component
 public class Employee {
 	
-	private int id=1;
-	private String name= "Nitish", gender= "Male";
-	private int salary= 25000;
-	
-	@Autowired
-	@Qualifier(value = "add1")  // resolve ambiguity
-	private AddInterface address;
+	private int id;
+	private String name, gender;
+	private int salary;
 	
 	public Employee() {
-		System.out.println("injection ");
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	public Employee(int id, String name, String gender, int salary) {
+		super();
+		this.id = id;
+		this.name = name;
+		this.gender = gender;
+		this.salary = salary;
 	}
 	
-	public void setName(String name) {
-		this.name = name;
-		System.out.println("injection through setters");
+	
+	@Override
+	public String toString() {
+		return "Employee [id=" + id + ", name=" + name + ", salary=" + salary + "]";
 	}
-//	@Autowired   // auto wiring(type-setter)for dependency injection
-	public void setAddress(AddInterface address) {
-		this.address = address;
-		System.out.println("address injection through setters");
-	}
-//	@Autowired  // auto wiring(type-constructor)
-	public Employee( AddInterface address) {
-		this.address = address;
-		System.out.println("injection through parametrized constructor");
-	}
+	
 	
 	
 
